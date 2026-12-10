@@ -1,5 +1,4 @@
 # Experiment 3: DML Commands
-
 ## AIM
 To study and implement DML (Data Manipulation Language) commands.
 
@@ -47,321 +46,161 @@ SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
 --
-Increase the reorder level by 30% for products from 'Food' category having quantity in stock less than 50% of existing reorder level in the products table
-name               type
---------------  ----------
-product_id         INT
-product_name       VARCHAR(10)
-category           VARCHAR(50)
-cost_price         DECIMAL(10)
-sell_price         DECIMAL(10)
-reorder_lvl        INT
-quantity              INT
-supplier_id           INT
-For example:
-
-Test	Result
-select changes();
-changes()
-----------
-4
+Decrease the reorder level by 30 percent where the product name contains 'cream' and quantity in stock is higher than reorder level in the products table.
+PRODUCTS TABLE
 
 ```sql
-UPDATE products
-SET reorder_lvl=reorder_lvl*1.30
-WHERE category='Food' and quantity < 50;
+UPDATE PRODUCTS SET
+reorder_lvl=reorder_lvl*0.7
+WHERE product_name LIKE '%cream%' AND quantity>reorder_lvl;
 ```
 
 **Output:**
 
-<img width="1226" height="465" alt="image" src="https://github.com/user-attachments/assets/348fbb38-4ccd-40f9-9b73-3b735ee0c40b" />
+![image](https://github.com/user-attachments/assets/831656b2-aea7-4c2d-98c2-c203dd9a449e)
 
 
 **Question 2**
 ---
-Write a SQL statement to change the EMAIL and COMMISSION_PCT column of the following EMPLOYEES table with 'not available' and 0.55 for those employees whose DEPARTMENT_ID is 110.
+Write a SQL statement to Update the hire_date of employees in department 50 to 2024-01-24.
 
-Employees table
-
----------------
-employee_id
-first_name
-last_name
-email
-phone_number
-hire_date
-job_id
-salary
-commission_pct
-manager_id
-department_id
-For example:
-
-Test	Result
-SELECT EMPLOYEE_ID,FIRST_NAME,EMAIL,COMMISSION_PCT FROM EMPLOYEES 
-WHERE DEPARTMENT_ID=110 LIMIT 1;
-EMPLOYEE_ID  FIRST_NAME  EMAIL          COMMISSION_PCT
------------  ----------  -------------  --------------
-205          Shelley     not available  0.55
-
+Employees table :
+employee_id,first_name,last_name,emailphone_number,hire_date,job_id,salary,commission_pct,manager_id,department_id
 
 ```sql
-UPDATE Employees
-SET EMAIL='not available' , COMMISSION_PCT='0.55'
-WHERE DEPARTMENT_ID=110;
+UPDATE EMPLOYEES SET
+HIRE_DATE='2024-01-24'
+WHERE DEPARTMENT_ID=50;
 ```
 
 **Output:**
 
-<img width="1217" height="437" alt="image" src="https://github.com/user-attachments/assets/f316b82b-0a79-46d0-a715-dd31c7b0f70e" />
+![image](https://github.com/user-attachments/assets/fb327c54-215c-4e33-92f3-ea78623da544)
 
 
 **Question 3**
 ---
-Write a SQL statement to Update the grade of all customers in Chennai city as  5. 
-
-Customer table (customer_id,cust_name,city,grade,salesman_id)
+Write a SQL query to Delete a Specific Surgery whose ID is 3 or surgeon ID is 4.
+Sample table: Surgeries
 
 ```sql
-UPDATE Customer
-SET grade=5 
-WHERE city='Chennai';
-
+DELETE FROM surgeries WHERE
+surgery_id=3 OR surgeon_id=4;
 ```
 
 **Output:**
 
-<img width="1222" height="560" alt="image" src="https://github.com/user-attachments/assets/da3276d7-df9a-4209-ad76-22148ec4ad84" />
+![image](https://github.com/user-attachments/assets/ca68d4a4-69eb-4f8b-ae5e-704473a52ff4)
 
 
 **Question 4**
 ---
-Write a SQL statement to Increase the selling price per unit by 5% for product ID 15 who's sale is on '2023-01-31'.
-
-sales(sale_id,sale_date,product_id,quantity,sell_price,total_sell_price)
-
-For example:
-
-Test	Result
-select changes();
-changes()
-----------
-3
+Write a SQL query to Delete customers with following conditions
+'CUST_COUNTRY' is not in a list of specified countries ('UK', 'USA', 'Canada')
+'GRADE' is greater than or equal to 3
+Sample table: Customer
 
 ```sql
-UPDATE sales
-SET sell_price=sell_price*1.05
-WHERE product_id =15 and sale_date='2023-01-31';
+DELETE FROM Customer WHERE
+CUST_COUNTRY NOT IN('UK', 'USA', 'Canada') AND GRADE>=3;
 ```
 
 **Output:**
 
-<img width="1206" height="512" alt="image" src="https://github.com/user-attachments/assets/4142b7a1-f001-45f6-8676-09923c895b9a" />
+![image](https://github.com/user-attachments/assets/9e359c5c-91ad-4a02-b4eb-0f7574001aff)
 
 
 **Question 5**
 ---
-Write a SQL statement to Update the address to '58 Lakeview, Magnolia' where supplier ID is 5 in the suppliers table.
-
-Suppliers Table 
-
-name               type
------------------  ---------------
-supplier_id        INT
-supplier_name      VARCHAR(100)
-contact_person     VARCHAR(100)
-phone_number       VARCHAR(20)
-email              VARCHAR(100)
-address            VARCHAR(250)
-For example:
-
-Test	Result
-select changes();
-changes()
-----------
-1
-
+Write a SQL query to Delete customers from 'customer' table where 'GRADE' is not equal to 3.
+Sample table: Customer
 
 ```sql
-UPDATE Suppliers
-SET address='58 Lakeview, Magnolia'
-WHERE supplier_id=5;
+DELETE FROM Customer
+WHERE grade!=3;
 ```
 
 **Output:**
 
-<img width="1212" height="477" alt="image" src="https://github.com/user-attachments/assets/7799a4bf-4c79-4bf1-8cbb-eafe5e6fb2cc" />
+![image](https://github.com/user-attachments/assets/345855d7-f442-42df-8891-4c691b127ea3)
 
 
 **Question 6**
 ---
-Write a SQL query to Delete All Doctors with a NULL Last Name
-
-Sample table: Doctors
-
-attributes : doctor_id, first_name, last_name, specialization
-For example:
-
-Test	Result
-SELECT * FROM doctors;
-doctor_id   first_name  last_name   specialization
-----------  ----------  ----------  --------------
-1           John        Smith       Cardiology
-2           Emily       Johnson     Orthopedics
-3           Michael     Brown       Pediatrics
-4           Febin                   Cardiology
-doctor_id   first_name  last_name   specialization
-----------  ----------  ----------  --------------
-1           John        Smith       Cardiology
-2           Emily       Johnson     Orthopedics
-3           Michael     Brown       Pediatrics
-
+Write a SQL statement to Find all those customers with all information whose names are ending with the letter 'n'.
+customer table
 
 ```sql
-DELETE FROM Doctors
-WHERE Last_name is NULL;
+SELECT * FROM customer
+WHERE cust_name LIKE "%n";
 ```
 
 **Output:**
 
-<img width="1188" height="675" alt="image" src="https://github.com/user-attachments/assets/df7c3289-ea94-4851-a99e-0315209d62e4" />
+![image](https://github.com/user-attachments/assets/31e74c5d-fa2c-495d-8a9c-9e9bde737d39)
 
 
 **Question 7**
 ---
-Write a SQL query to Delete a Specific Surgery which was made on 28th Feb 2024.
+Write a SQL statement to show all the contact_name, address, city of all customers who are from 'Germany', 'Mexico' and 'Spain' countries.
 
-Sample table: Surgeries
-
-attributes: surgery_id, patient_id, surgeon_id, surgery_date
-For example:
-
-Test	Result
-SELECT * FROM surgeries;
-surgery_id  patient_id  surgeon_id  surgery_date
-----------  ----------  ----------  ------------
-1           1           1           2024-01-15
-2           2           2           2024-02-28
-3           3           3           2024-03-25
-surgery_id  patient_id  surgeon_id  surgery_date
-----------  ----------  ----------  ------------
-1           1           1           2024-01-15
-3           3           3           2024-03-25
-
+customers table
 
 ```sql
-DELETE FROM Surgeries
-WHERE surgery_date='2024-02-28';
+SELECT ContactName,Address,City FROM customers
+WHERE Country IN('Germany','Mexico','Spain');
 ```
 
 **Output:**
 
-<img width="1308" height="481" alt="image" src="https://github.com/user-attachments/assets/e5d9066e-63f3-48b4-ade8-dfcbbcdd3aa5" />
+![image](https://github.com/user-attachments/assets/f4a327eb-e745-40ef-9121-8abdad0255ec)
 
 
 **Question 8**
 ---
-Write a SQL query to Delete customers from 'customer' table where 'AGENT_CODE' is either 'A003' or 'A008'.
-
- 
-Sample table: Customer
-
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
-|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
-| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
-| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
-| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
-For example:
-
-Test	Result
-select distinct(agent_code)from customer;
-AGENT_CODE
-----------
-A003
-A008
-A011
-A006
-A005
-A010
-A002
-A004
-A009
-A007
-A012
-A001
-AGENT_CODE
-----------
-A011
-A006
-A005
-A010
-A002
-A004
-A009
-A007
-A012
-A001
-
+Write a SQL query to calculate the discount amount for each product. Return product_id, original_price, discount_percentage, and discount_amount.
+Sample table: Products
 
 ```sql
-DELETE FROM Customer
-WHERE AGENT_CODE IN ('A003' , 'A008');
+SELECT product_id,original_price,discount_percentage,
+original_price*discount_percentage AS discount_amount
+FROM Products;
 ```
 
 **Output:**
-<img width="842" height="848" alt="image" src="https://github.com/user-attachments/assets/551ae957-ab64-4793-8ac4-4547e878e465" />
+
+![image](https://github.com/user-attachments/assets/ffe9394e-889e-428b-9297-bf881b0b55f4)
 
 
 **Question 9**
 ---
-Write a SQL query to delete a doctor from Doctors table whose Specialization is 'Pediatrics' and First name is 'Michael'.
-
-Sample table: Doctors
-
-attributes : doctor_id, first_name, last_name, specialization
+Write a SQL query to retrieve the year, month, and day from the hiredate column in the emp table.
 
 ```sql
-DELETE FROM Doctors
-WHERE specialization='Pediatrics' and first_name='Michael';
+SELECT STRFTIME('%Y',hiredate) AS Year,
+STRFTIME('%m',hiredate) AS Month,
+STRFTIME('%d',hiredate) AS Day FROM emp;
 ```
 
 **Output:**
 
-<img width="1167" height="451" alt="image" src="https://github.com/user-attachments/assets/49721e62-c563-4958-b815-bfa7fd341e24" />
+![image](https://github.com/user-attachments/assets/acffde14-7eb4-4527-9c56-50c7c7d3647f)
 
 
 **Question 10**
 ---
-Write a SQL query to Delete customers with 'GRADE' 3 and whose 'CUST_NAME' contains the substring 'BBB', and 'PAYMENT_AMT' is greater than 2000
-
-Sample table: Customer
-
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
-|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
-| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
-| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
-| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
-For example:
-
-Test	Result
-select changes();
-changes()
-----------
-0
-
+Create a report that shows the capitalized FirstName and capitalized LastName renamed as FirstName and Lastname respectively and EmployeeId from the employees table sorted by EmployeeId in descending order.
+employees table
 
 ```sql
-DELETE FROM Customer
-WHERE GRADE='3' AND CUST_NAME LIKE '%BBB%' AND PAYMENT_AMT > 2000;
+SELECT UPPER(FirstName) AS FirstName,UPPER(LastName) AS LastName,EmployeeID FROM employees
+ORDER BY EmployeeID DESC;
 ```
 
 **Output:**
 
-<img width="1196" height="558" alt="image" src="https://github.com/user-attachments/assets/ae32ce38-bccf-4a6c-bca7-48da59b4a0c2" />
+![image](https://github.com/user-attachments/assets/0aa9423f-762a-49b0-ace8-caa5d8550296)
 
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
-
